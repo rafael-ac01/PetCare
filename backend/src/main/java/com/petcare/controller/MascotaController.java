@@ -1,9 +1,10 @@
-
 package com.petcare.controller;
 
 import com.petcare.model.Mascota;
 import com.petcare.service.MascotaService;
 
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -20,39 +21,30 @@ public class MascotaController {
         this.service = service;
     }
 
-    // Consultar todas las mascotas
     @GetMapping
     public List<Mascota> listar() {
         return service.listar();
     }
 
-    // Consultar una mascota por ID
     @GetMapping("/{id}")
     public Mascota buscar(@PathVariable Long id) {
         return service.buscar(id);
     }
 
-    // Registrar una mascota
     @PostMapping
-    public Mascota guardar(@RequestBody Mascota mascota) {
+    @ResponseStatus(HttpStatus.CREATED)
+    public Mascota guardar(@Valid @RequestBody Mascota mascota) {
         return service.guardar(mascota);
     }
 
-    // Actualizar una mascota
     @PutMapping("/{id}")
-    public Mascota actualizar(
-            @PathVariable Long id,
-            @RequestBody Mascota mascota) {
-
+    public Mascota actualizar(@PathVariable Long id, @Valid @RequestBody Mascota mascota) {
         return service.actualizar(id, mascota);
     }
 
-    // Eliminar una mascota
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> eliminar(@PathVariable Long id) {
-
         service.eliminar(id);
-
         return ResponseEntity.noContent().build();
     }
 }
