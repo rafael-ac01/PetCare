@@ -1,0 +1,41 @@
+
+# =========================
+# FLUTTER / DART
+# =========================
+frontend/.dart_tool/
+frontend/.flutter-plugins
+frontend/.flutter-plugins-dependencies
+frontend/.packages
+frontend/build/
+frontend/.metadata
+frontend/.idea/
+frontend/android/.gradle/
+frontend/android/local.properties
+frontend/ios/Flutter/.last_build_id
+
+# =========================
+# JAVA / SPRING BOOT
+# =========================
+backend/target/
+backend/.mvn/wrapper/maven-wrapper.jar
+backend/.idea/
+backend/*.iml
+
+# VS CODE
+.vscode/
+*.code-workspace
+
+# SISTEMA OPERATIVO
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# VARIABLES Y CREDENCIALES
+.env
+.env.*
+!.env.example
+application-local.properties
+application-secret.properties
+
+# LOGS
+*.log
