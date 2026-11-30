@@ -19,6 +19,7 @@ class ApiService {
   //  Navegador (Chrome) ...... 'localhost:8080'
   //  Teléfono físico ......... IP de tu PC, ej. '192.168.1.70:8080'
   // ===========================================================
+  //static const String host = '10.2.2.0:8080';
   static const String host = 'localhost:8080';
 
   static String get baseUrl => 'http://$host/api';

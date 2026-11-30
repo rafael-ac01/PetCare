@@ -241,11 +241,16 @@ class _FormularioMascotaScreenState extends State<FormularioMascotaScreen> {
               ),
               validator: (v) {
                 final texto = (v ?? '').trim().replaceAll(',', '.');
-                if (texto.isEmpty) return null;
+                if (texto.isEmpty) {
+                  return null;
+                }
                 final numero = double.tryParse(texto);
-                if (numero == null || numero <= 0)
+                if (numero == null || numero <= 0) {
                   return 'Ingresa un peso válido';
-                if (numero >= 1000) return 'El peso máximo es 999.99';
+                }
+                if (numero >= 1000) {
+                  return 'El peso máximo es 999.99';
+                }
                 return null;
               },
             ),

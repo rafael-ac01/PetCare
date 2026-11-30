@@ -63,30 +63,27 @@ Flutter (App móvil)  →  HTTP / JSON  →  Spring Boot (API REST)  →  MySQL
 
 ```text
 PetCare/
-├── backend/
+├── backend/                    API REST con Spring Boot
 │   ├── src/main/java/com/petcare/
 │   │   ├── controller/
-│   │   │   ├── MascotaController.java
-│   │   │   └── CitaController.java
 │   │   ├── exception/
-│   │   │   ├── ManejadorExcepciones.java
-│   │   │   └── RecursoNoEncontradoException.java
 │   │   ├── model/
-│   │   │   ├── Mascota.java
-│   │   │   └── Cita.java
 │   │   ├── repository/
-│   │   │   ├── MascotaRepository.java
-│   │   │   └── CitaRepository.java
-│   │   ├── service/
-│   │   │   ├── MascotaService.java
-│   │   │   └── CitaService.java
-│   │   └── PetcareApiApplication.java
-│   ├── src/main/resources/
-│   │   └── application.properties
-│   ├── .env                (local, NO se sube a git)
+│   │   └── service/
+│   ├── src/main/resources/application.properties
+│   ├── .env                    (local, NO se sube a git)
 │   ├── .env.example
 │   └── pom.xml
 ├── frontend/
+│   └── petcare_app/            Aplicación Flutter
+│       ├── lib/
+│       │   ├── main.dart
+│       │   ├── models/         mascota.dart, cita.dart
+│       │   ├── services/       api_service, mascota_service, cita_service
+│       │   ├── screens/        las 6 pantallas
+│       │   ├── widgets/        tarjetas, navegación y utilidades
+│       │   └── theme/          colores y estilos
+│       └── pubspec.yaml
 ├── database/
 │   └── petcare_db.sql
 ├── docs/
@@ -265,18 +262,40 @@ SELECT * FROM mascotas;
 SELECT * FROM citas;
 ```
 
-### 5. Conectar la app móvil
+### 5. Ejecutar la aplicación Flutter
 
-La dirección de la API depende de dónde se ejecute Flutter:
+Desde la carpeta `frontend/petcare_app`:
 
-| Dispositivo                 | Dirección de la API                     |
-| --------------------------- | --------------------------------------- |
-| Navegador en la computadora | `localhost:8080`                        |
-| Emulador Android            | `10.0.2.2:8080`                         |
-| Teléfono Android físico     | IP local de la computadora (`ipconfig`) |
+```bash
+flutter pub get
+flutter run
+```
 
-Para un teléfono físico, la computadora y el teléfono deben estar en la misma
-red Wi-Fi, y el firewall de Windows debe permitir el puerto 8080 en redes privadas.
+La dirección de la API se configura en
+`lib/services/api_service.dart`, en la constante `host`:
+
+| Dispositivo                 | Valor de `host`                                             |
+| --------------------------- | ----------------------------------------------------------- |
+| Navegador en la computadora | `localhost:8080`                                            |
+| Emulador Android            | `10.0.2.2:8080`                                             |
+| Teléfono Android físico     | IP local de la computadora, por ejemplo `192.168.1.70:8080` |
+
+Para probar en un **teléfono físico**:
+
+1. Conecta la computadora y el teléfono a la misma red Wi-Fi.
+2. Obtén la IP de la computadora con `ipconfig` (Dirección IPv4 del adaptador Wi-Fi).
+3. Permite el puerto 8080 en el firewall de Windows para redes privadas:
+
+   ```powershell
+   New-NetFirewallRule -DisplayName "PetCare API 8080" -Direction Inbound -LocalPort 8080 -Protocol TCP -Action Allow -Profile Private
+   ```
+
+4. Comprueba desde el navegador del teléfono que `http://TU_IP:8080/api/mascotas` responde.
+5. Cambia `host` por tu IP y ejecuta `flutter run`.
+
+El archivo `AndroidManifest.xml` incluye el permiso de internet y permite
+tráfico HTTP sin cifrar, necesario solo para el desarrollo local.
+Una aplicación publicada debería usar HTTPS.
 
 ## Seguridad
 
@@ -292,7 +311,14 @@ red Wi-Fi, y el firewall de Windows debe permitir el puerto 8080 en redes privad
 | ---- | ----------------------------- | ------------- |
 | 1    | Base de datos                 | ✅ Completada |
 | 2    | API REST con Spring Boot      | ✅ Completada |
-| 3    | Pruebas de la API con Postman | 🔄 En curso   |
-| 4    | Aplicación Flutter            | ⏳ Pendiente  |
-| 5    | Conexión Flutter con la API   | ⏳ Pendiente  |
-| 6    | Pruebas finales               | ⏳ Pendiente  |
+| 3    | Pruebas de la API con Postman | ✅ Completada |
+| 4    | Aplicación Flutter            | ✅ Completada |
+| 5    | Conexión Flutter con la API   | ✅ Completada |
+| 6    | Pruebas finales               | ✅ Completada |
+
+## Mejoras opcionales
+
+- Fotografías de las mascotas.
+- Recordatorios de citas próximas.
+- Autenticación de usuarios.
+- Uso de HTTPS en producción.
